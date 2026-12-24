@@ -1,14 +1,14 @@
 # Linked List Cycle
 
 - Platform: LeetCode
-- URL: https://leetcode.com/problems/linked-list-cycle/submissions/2062680613/
+- URL: https://leetcode.com/problems/linked-list-cycle/
 - Difficulty: Easy
 - Language: C++
 - Status: Accepted
 - Runtime: 0 ms
-- Memory: 11.76
+- Memory: 11.88
 MB
-- Solved At: 2026-07-10T09:23:42.230Z
+- Solved At: 2026-12-24T16:53:23.296Z
 
 ## Code
 ```cpp
@@ -23,15 +23,17 @@ MB
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        
-        ListNode* slow = head; 
         ListNode* fast = head; 
+        ListNode* slow = head; 
         while(fast != nullptr && fast->next != nullptr) {
             slow = slow->next; 
         }
+            fast = fast->next->next; 
+            if(slow == fast) {
+                return true;
+            }
     }
         return false;
-            if(fast == slow) return true;
-            fast = fast->next->next;
+        
 };
 ```
