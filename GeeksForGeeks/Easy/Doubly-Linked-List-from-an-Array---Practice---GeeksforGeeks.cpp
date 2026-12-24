@@ -7,7 +7,7 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-07-10T05:35:07.786Z
+- Solved At: 2026-12-24T12:31:01.586Z
 
 ## Code
 ```cpp
@@ -26,28 +26,26 @@ class Solution {
   public:
     Node* createDLL(vector<int>& arr) {
         // code here
+        Node* prevNode = nullptr; 
+        Node* head = nullptr; 
         
-        Node* head = nullptr;
-        Node* prevPtr = nullptr;
-        
-        for(int i = 0; i < arr.size(); i++) {
-            Node* newNode = new Node(arr[i]);
-            newNode->next = nullptr;
+        for(auto& num : arr) {
+            //create a new node..
+            Node* newNode = new Node(num);
             
-            if(i == 0) {
+            if(prevNode != nullptr) {
+                newNode->prev = prevNode;
+                prevNode->next = newNode;
+            } else {
                 head = newNode;
             }
             
-            if(prevPtr != nullptr) {
-                prevPtr->next = newNode;
-            }
-            newNode->prev = prevPtr;
-            prevPtr = newNode;
+            prevNode = newNode;
+            
         }
         
+        
         return head; 
-        
-        
     }
 };
 ```
