@@ -7,32 +7,30 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-07-10T05:30:07.705Z
+- Solved At: 2026-12-24T12:24:36.418Z
 
 ## Code
 ```cpp
-/*
+/* Structure of Linked List Node
 class Node {
   public:
     int data;
     Node* next;
     Node(int x) {
         data = x;
-        next = NULL;
+        next = nullptr;
     }
 }; */
 class Solution {
   public:
     bool searchKey(Node* head, int key) {
         // Code here
-        if(head == nullptr) return false;
+        Node* curr = head; 
         
-        Node* temp = head;
-        while(temp != nullptr) {
-            if(temp->data == key) {
-                return true;
-            }
-            temp = temp->next;
+        while(curr != nullptr) {
+            if(curr->data == key) return true; 
+            
+            curr = curr->next; 
         }
         
         
