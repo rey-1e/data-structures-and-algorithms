@@ -7,59 +7,45 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-07-12T16:39:07.538Z
+- Solved At: 2026-12-25T10:01:10.963Z
 
 ## Code
 ```cpp
-/* Structure of linked list Node
-class Node {
-public:
-    int data;
-    Node* next;
-    Node(int x) {
-        data = x;
-        next = nullptr;
-    }
-};
-*/
-class Solution {
-  public:
-    
-    Node* reversal(Node* head) {
-        Node* curr = head; 
-        Node* next = nullptr; 
-        Node* prev = nullptr; 
-        
-        while(curr != nullptr) {
-            next = curr->next; 
-            curr->next = prev; 
-            prev = curr; 
-            curr = next; 
-        }
-        
-        
-        return prev; 
-    }
-  
-    Node* addOne(Node* head) {
+Node* addOne(Node* head) {
         // code here
-        head = reversal(head);
+        Node* newHead = reverse(head);
         
         int carry = 1; 
-        Node* temp = head; 
-        while(temp != nullptr) {
+        Node* curr = newHead;
+        Node* currPrev = nullptr; 
+        
+        
+        while(curr != nullptr) {
             
-            temp->data += carry;
-            if (temp->data >= 10) {
-                temp->data = 0; 
-                carry = 1; 
-            } else {
-                carry = 0; 
-                break;
-            }
+            if(carry == 0) break;
             
-            temp = temp->next;
+            int now = curr->data;
+            now += carry;
+            
+            curr->data = now % 10;
+            now = now / 10;
+            carry = now;
+            
+            currPrev = curr; 
+            curr = curr->next;
         }
         
-        head = reversal(head);
+        if(carry == 1) {
+            Node* newNode = new Node(1);
+            currPrev->next = newNode;
+            currPrev = newNode;
+        }
+        
+        if(currPrev == nullptr) return nullptr; 
+        
+        Node* ansHead = reverse(newHead);
+        
+        return ansHead;
+    }
+};
 ```
