@@ -7,7 +7,7 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-12-25T10:01:10.963Z
+- Solved At: 2026-12-25T10:01:24.274Z
 
 ## Code
 ```cpp
@@ -40,8 +40,6 @@ Node* addOne(Node* head) {
             currPrev->next = newNode;
             currPrev = newNode;
         }
-        
-        if(currPrev == nullptr) return nullptr; 
         
         Node* ansHead = reverse(newHead);
         
