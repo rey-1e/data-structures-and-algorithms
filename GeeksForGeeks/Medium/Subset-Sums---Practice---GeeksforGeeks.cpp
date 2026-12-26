@@ -7,43 +7,38 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-07-08T10:40:22.733Z
+- Solved At: 2026-12-26T13:49:03.044Z
 
 ## Code
 ```cpp
 class Solution {
   public:
-    vector<int> ans;
+    vector<int> ans; 
     
-    void subsets(int idx, vector<int>& arr, int total, vector<int> temp) {
-        //base case; 
+    void helper(int idx, int& currSum, vector<int>& arr) {
+        //base case...
         if(idx >= arr.size()) {
-            ans.push_back(total);
-            return;
+            ans.push_back(currSum);
+            return; 
         }
         
+        //including current element...
+        currSum += arr[idx];
+        helper(idx + 1, currSum, arr);
+        currSum -= arr[idx];
         
-        //inclusion;
-        temp.push_back(arr[idx]);
-        subsets(idx + 1, arr, total + arr[idx], temp);
-        temp.pop_back();
-        
-        //exclusion;
-        subsets(idx + 1, arr, total, temp);
-        
-        
-        
+        //excluding current element...
+        helper(idx + 1, currSum, arr);
         
     }
-  
+    
     vector<int> subsetSums(vector<int>& arr) {
         // code here
-        subsets(0, arr, 0, {});
+        int currSum = 0; 
+        helper(0, currSum, arr);
         
         
         return ans;
-        
-        
     }
 };
 ```
