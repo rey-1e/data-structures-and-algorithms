@@ -7,7 +7,7 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-12-27T06:25:11.360Z
+- Solved At: 2026-12-27T06:32:06.392Z
 
 ## Code
 ```cpp
@@ -16,27 +16,21 @@ class Solution {
     int longestUniqueSubstr(string &s) {
         // code here
         int st = 0; 
-        set<char> sett; 
+        vector<int> lastSeen(26, 0); //0 is false.
         
-        int ans = INT_MIN;
+        int ans = 0;
         
         for(int end = 0; end < s.size(); end++) {
             
-            bool happened = false;
-            while (sett.find(s[end]) != sett.end()) {
-                ans = max(ans, end - st);
+            while (lastSeen[s[end] - 'a'] == 1) {
                 
-                sett.erase(s[st]);
-                happened = true;
+                lastSeen[s[st] - 'a'] = 0; 
                 st++;
                 
             }
-            sett.insert(s[end]);
+            lastSeen[s[end] - 'a'] = 1; 
+            ans = max(ans, end - st + 1);
         }
-        
-        int n = s.size(); 
-        ans = max(ans, n - st);
-        
         return ans;
     }
 };
