@@ -7,7 +7,7 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-12-29T19:53:49.893Z
+- Solved At: 2026-12-29T19:56:05.422Z
 
 ## Code
 ```cpp
@@ -17,19 +17,21 @@ class Solution {
         // Code here
         if(k == 0) return -1;
         
-        vector<int> missing;
+        int missing = 0; 
         int idx = 0; 
         for(int i = arr[0]; i < arr.back(); i++) {
             
-            while(idx < arr.size() && i < arr[idx]) {
-                missing.push_back(i);
-                i++;
+            if(idx < arr.size() && i < arr[idx]) {
+                missing++;
+                
+                
+            } else {
+                idx++;
             }
-            idx++;
-        }
-        
-        if(missing.size() >=  k) {
-            return missing[k-1];
+            
+            if(missing == k) {
+                return i;
+            }
         }
         
         return -1; 
