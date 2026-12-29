@@ -1,37 +1,43 @@
 # 3Sum
 
 - Platform: LeetCode
-- URL: https://leetcode.com/problems/3sum/
+- URL: https://leetcode.com/problems/3sum/submissions/2227387320/
 - Difficulty: Medium
 - Language: C++
 - Status: Accepted
 - Runtime: 0 ms
-- Memory: 29.20
+- Memory: 28.89
 MB
-- Solved At: 2026-08-19T06:21:37.544Z
+- Solved At: 2026-12-29T12:20:20.685Z
 
 ## Code
 ```cpp
-}
-            int right = nums.size() -1; 
-            while(left < right) {
-                int curr = nums[i] + nums[left] + nums[right];
+for(int i = 0; i < nums.size(); i++) {
+            //create two pointers..
+            int k = nums.size() -1; 
+            while(j < k) {
+                if(currSum == 0) {
             }
-            int left = i + 1; 
-                if(curr > 0) {
-                    right--;
-                } else if(curr < 0) {
-                    left++;
-                } else {
-                    ans.push_back({nums[i], nums[right], nums[left]});
-                while(left < right && nums[left] == nums[left-1]) left++;
-                    left++;
-                    right--;
-            
-            if(i > 0 && nums[i] == nums[i-1]) continue;
+                    ans.push_back({nums[i], nums[j], nums[k]});
+        vector<vector<int>> ans;
+                    j++;
+                int currSum = nums[i] + nums[j] + nums[k];
+        }
         return ans;
+            int j = i + 1; 
     }
-        for(int i =0 ; i < nums.size(); i++) {
+            if(i > 0 && nums[i] == nums[i-1]) continue;
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+                
+                    k--;
+                } else {
                 }
+                    j++;
+                } else if(currSum < 0) {
+                    k--;
+                    while(j < k && nums[j] == nums[j-1]) j++;
 };
 ```
