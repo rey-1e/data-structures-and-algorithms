@@ -7,56 +7,41 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-08-03T21:16:07.681Z
+- Solved At: 2026-12-30T14:32:49.232Z
 
 ## Code
 ```cpp
 class Solution {
   public:
-    vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc,
-                                  int newColor) {
-        // code here
-        //performing dfs;
-        int n = image.size(); 
-        int m = image[0].size();
+    vector<vector<int>> floodFill(vector<vector<int>> &image, int sr, int sc, int newColor) {
+      // code here
+      queue<pair<int, int>> q;
+      q.push({sr, sc});
+      int original = image[sr][sc];
+      image[sr][sc] = newColor;
+      int delRow[] = {0, -1, 0, +1};
+      int delCol[] = {-1, 0, +1, 0};
         
-        vector<vector<int>> visited(n, vector<int>(m, 0));
+      vector<vector<int>> visited(image.size(), vector<int>(image[0].size(), 0));
         
-        int prev = image[sr][sc];
-        queue<pair<int, int>> q; 
-        q.push({sr, sc});
-        
-        while(!q.empty()) {
-            //curr node; 
-            auto curr = q.front();
-            q.pop();
-            int i = curr.first;
-            int j = curr.second;
-            
-            image[i][j] = newColor; 
-            
-            if(i + 1 < n && visited[i+1][j] == 0 && image[i+1][j] == prev) {
-                visited[i+1][j] = 1; 
-                q.push({i+1, j});
+      visited[sr][sc] = 1; 
+      while (!q.empty()) {
+        auto curr = q.front();
+        q.pop();
+        for (int i = 0; i < 4; i++) {
+          int currRow = delRow[i] + curr.first;
+          int currCol = delCol[i] + curr.second;
+          if (currRow >= 0 && currRow < image.size() && currCol >= 0 &&
+              currCol < image[0].size()) {
+            if (visited[currRow][currCol] == 0 && image[currRow][currCol] == original) {
+              image[currRow][currCol] = newColor;
+              visited[currRow][currCol] = 1; 
+              q.push({currRow, currCol});
             }
-            if(j + 1 < m && visited[i][j+1] == 0 && image[i][j+1] == prev) {
-                visited[i][j+1] = 1; 
-                q.push({i, j+1});
-            }
-            if(i - 1 >= 0 && visited[i-1][j] == 0 && image[i-1][j] == prev) {
-                visited[i-1][j] = 1; 
-                q.push({i-1, j});
-            }
-            if(j - 1 >= 0 && visited[i][j-1] == 0 && image[i][j-1] == prev) {
-                visited[i][j-1] = 1; 
-                q.push({i, j-1});
-            }
-            
-            
+          }
         }
-        
-        return image; 
-        
+      }
+      return image;
     }
 };
 ```
