@@ -7,53 +7,46 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-12-30T13:19:51.895Z
+- Solved At: 2026-12-30T13:40:26.887Z
 
 ## Code
 ```cpp
 class Solution {
   public:
-    
-    void bfs(int idx, vector<vector<int>>& edges, vector<int>& visited) {
+  
+    void dfs(int idx, vector<vector<int>>& adj, vector<int>& visited) {
+        if(visited[idx] == 1) return; 
         
-        queue<int> q; 
-        q.push(idx);
         visited[idx] = 1; 
         
-        while(!q.empty()) {
-            int node = q.front();
-            q.pop();
-            
-            for(auto& it : edges[node]) {
-                
-                if(visited[it] == 0) {
-                    q.push(it);
-                    visited[it] = 1; 
-                }
-                
-            }
+        for(auto& val : adj[idx]) {
+            dfs(val, adj, visited);
         }
         
         return; 
-        
     }
   
     int countConnected(int V, vector<vector<int>>& edges) {
         // code here
+        //finding the count of connected components using dfs..
         vector<vector<int>> adj(V);
-        for(auto& vec : edges) {
-            adj[vec[0]].push_back(vec[1]);
-            adj[vec[1]].push_back(vec[0]);
+        
+        for(auto& v : edges) {
+            adj[v[0]].push_back(v[1]);
+            adj[v[1]].push_back(v[0]);
+        }
+        vector<int> visited(V, 0);
+        int count = 0; 
+        
+        for(int i = 0; i < V; i++) {
+            if(visited[i] == 0) {
+                dfs(i, adj, visited);
+                count++;
+            }
         }
         
+        return count; 
         
-        vector<int> visited(V, 0);
-        
-        int count = 0;
-        
-        for(int i = 0; i < visited.size(); i++) {
-            if(visited[i] == 0) {
-                count++;
-                //call bfs...
-                bfs(i, adj, visited);
+    }
+};
 ```
