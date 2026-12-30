@@ -7,33 +7,25 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-12-30T16:26:33.300Z
+- Solved At: 2026-12-30T16:45:18.157Z
 
 ## Code
 ```cpp
-//base case..
-        queue<pair<int, int>> q; 
-        q.push({idx, -1});
+class Solution {
+  public:
+  
+    bool dfs(int idx, int parent, vector<int>& visited, vector<vector<int>>& adj) {
+        //base case..
         visited[idx] = 1; 
         
-        while(!q.empty()) {
-            auto curr = q.front();
-            int node = curr.first;
-            int parent = curr.second;
-            q.pop();
-            
-            for(auto& it : adj[node]) {
-                if(visited[it] == 1 && it != parent) {
-                    //we have a cycle...
-                    return true;
-                } 
+        for(auto& val : adj[idx]) {
+            if(visited[val] == 0) {
+                if(dfs(val, idx, visited, adj)) return true;
                 
-                if(visited[it] == 0){
-                    visited[it] = 1; 
-                    q.push({it, node});
-                }
-                
+            } else if(parent != val) {
+                return true;
             }
+            
         }
         
         return false;
@@ -41,15 +33,14 @@
   
     bool isCycle(vector<vector<int>>& adj) {
         // Code here
-        vector<int> visited(adj.size(), 0);
-    
-       for(int i = 0; i < visited.size(); i++) {
-           if(visited[i] == 0) {
-               //unvisited 
-               if(bfs(i, visited, adj) == true) return true;
-           }
-       }
+        vector<int> visited(adj.size(), 0); 
         
+        for(int i = 0; i < adj.size(); i++) {
+            if(visited[i] == 0) {
+                //do dfs..
+                if(dfs(i, -1, visited, adj) == true) return true;
+            }
+        }
         
         
         return false;
