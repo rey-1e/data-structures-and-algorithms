@@ -8,33 +8,33 @@
 - Runtime: 0 ms
 - Memory: 15.05
 MB
-- Solved At: 2026-12-30T17:55:18.119Z
+- Solved At: 2026-12-30T17:55:30.452Z
 
 ## Code
 ```cpp
-}
-            }
-        }
-        return; 
-    }
-                int C = col + delCol[i]; 
-                if(R >= 0 && C >= 0 && R < board.size() && C < board[0].size()
-                   && board[R][C] == 'O') {
-                    board[R][C] = '#'; //mark visited; 
-                    q.push({R, C});
+int currCol = delCol[i] + curr.second;
+        while(!q.empty()) {
+            auto curr = q.front();
             q.pop();
             for(int i = 0; i < 4; i++) {
-                int R = row + delRow[i]; 
-        board[i][j] = '#';
+                int currRow = delRow[i] + curr.first;
+                } 
+            }
+        }
         int delRow[] = {0, -1, 0, +1};
         int delCol[] = {-1, 0, +1, 0};
-        while(!q.empty()) {
-            auto node = q.front();
-            int row = node.first;
-            int col = node.second;
+                    if(board[i][j] == 'O') {
+                        q.push({i, j}); 
+                        visited[i][j] = 1; 
+                    }
+        queue<pair<int, int>> q; 
+        for(int i = 0; i < board.size(); i++) {
+            for(int j = 0; j < board[0].size(); j++) {
+                if(i == 0 || i == board.size() -1 ||
+                   j == 0 || j == board[0].size() -1) {
 class Solution {
 public:
-    void convert(int i, int j, vector<vector<char>>& board) {
-        queue<pair<int, int>> q; 
-        q.push({i, j});
+    void solve(vector<vector<char>>& board) {
+        
+        vector<vector<int>> visited(board.size(), vector<int>(board[0].size(), 0));
 ```
