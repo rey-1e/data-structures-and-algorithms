@@ -7,54 +7,43 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-08-09T15:29:07.880Z
+- Solved At: 2026-12-30T19:16:13.040Z
 
 ## Code
 ```cpp
-//vector that you are getting are from here; 
-            ans.push_back({row - i, col - j});
-            
-            for(int counter = 0; counter < 4; counter++) {
-                int R = row + delRow[counter];
-                int C = col + delCol[counter]; 
-                
-                if(R >= 0 && R < grid.size() && C >= 0 && C < grid[0].size() && grid[R][C] == 'L' && visited[R][C] == 0) {
-                    q.push({R, C});
-                    visited[R][C] = 1; 
-                }
-            }
-            
+value);
+          }
         }
-        
-        
-        return ans;
+      }
+      return;
     }
-  
-    int countDistinctIslands(vector<vector<char>>& grid) {
-        // code here
-        
-        if(grid.size() == 0) return 0; 
-        
-        int n = grid.size();
-        int m = grid[0].size();
-        
-        set<vector<pair<int, int>>> s; 
-        
-        vector<vector<int>> visited(n, vector<int>(m, 0));
-        
-        int delRow[] = {0, -1, 0, +1};
-        int delCol[] = {-1, 0, +1, 0};
-        
-        
-        for(int i = 0; i < n; i++) {
-            for(int j = 0; j < m; j++) {
-                if(grid[i][j] == 'L' && visited[i][j] == 0) {
-                    //call bfs which returns the set with the base value removed from the vec. 
-                    s.insert(bfs(i, j, grid, visited, delRow, delCol));
-                }
+  public:
+    int distinctIslands(vector<vector<char>> &grid) {
+      // code here
+      set<vector<pair<int, int>>> s;
+      int n = grid.size();
+      int m = grid[0].size();
+      int count = 0;
+      int delRow[] = {0, -1, 0, +1};
+      int delCol[] = {-1, 0, +1, 0};
+      vector<vector<int>> visited(n, vector<int>(m, 0));
+      for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+          // write from here..
+          if (grid[i][j] == 'L' && visited[i][j] == 0) {
+            vector<pair<int, int>> value;
+            dfs(i, j, i, j, visited, grid, delRow, delCol, value);
+            // check if value exists in the set...
+            // if doesn't.. count++;
+            if (s.find(value) == s.end()) {
+              // increase count;
+              count++;
+              s.insert(value);
             }
+          }
         }
-        
-        
-        return s.size();
+      }
+      return count;
+    }
+};
 ```
