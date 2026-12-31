@@ -7,7 +7,7 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-12-31T10:14:42.136Z
+- Solved At: 2026-12-31T10:20:51.261Z
 
 ## Code
 ```cpp
@@ -17,13 +17,11 @@ class Solution {
         // code here
         // if(words.size() == 1) return words[0];
         
-        vector<vector<int>> adj(26);
-        vector<int> indegree(26, 0);
-        set<int> st; 
-        
+        unordered_map<int, vector<int>> adj; //character - adjacents..
+        unordered_map<int, int> indegree; //character  - indegree
         for(auto& word : words) {
             for(auto& c : word) {
-                st.insert(c - 'a');
+                indegree[c - 'a'] = 0; 
             }
         }
         
@@ -31,12 +29,9 @@ class Solution {
             string first = words[i-1];
             string second = words[i];
             int minLength = min(first.size(), second.size());
-            
-            if(first.size() > second.size() &&
-               first.substr(0, second.size()) == second) {
+            if(first.size() > second.size() && first.substr(0, second.size()) == second) {
                 return "";
             }
-            
             for(int k = 0; k < minLength; k++) {
                 
                 if(first[k] != second[k]) {
@@ -52,10 +47,12 @@ class Solution {
         
         queue<int> q; 
         
-        for(int i = 0; i < indegree.size(); i++) {
-            if(indegree[i] == 0 && st.find(i) != st.end()) {
-                q.push(i);
+        for(auto& [key, val] : indegree) {
+            if(val == 0) {
+                q.push(key);
             }
         }
+        
         string ans = "";
+        while(!q.empty()) {
 ```
