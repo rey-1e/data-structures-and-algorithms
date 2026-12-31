@@ -1,50 +1,40 @@
 # Course Schedule
 
 - Platform: LeetCode
-- URL: https://leetcode.com/problems/course-schedule/submissions/2134106772/
+- URL: https://leetcode.com/problems/course-schedule/submissions/2228716152/
 - Difficulty: Medium
 - Language: C++
 - Status: Accepted
 - Runtime: 0 ms
-- Memory: 19.35
+- Memory: 19.44
 MB
-- Solved At: 2026-09-07T16:12:20.511Z
+- Solved At: 2026-12-31T07:52:15.666Z
 
 ## Code
 ```cpp
-class Solution {
-public:
-    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        int V = numCourses;
-        vector<int> indegree(numCourses, 0);
-        for(auto& edge : prerequisites) {
-            //bi -> ai;
+}
         }
-            adj[edge[1]].push_back(edge[0]);
-            indegree[edge[0]]++;
-        vector<vector<int>> adj(V);
-        for(int i = 0; i < V; i++) {
-            if(indegree[i] == 0) {
-        }
-                q.push(i);
-            }
-        queue<int> q; 
-        
-        
-        vector<int> ans; 
-        while(!q.empty()) {
-            auto curr = q.front();
-            q.pop();
-        }
-            ans.push_back(curr);
-            for(auto& val : adj[curr]) {
-                indegree[val] --;
-            }
-                if(indegree[val] == 0) {
-                    q.push(val);
-                }
-    }
-        if(ans.size() == V) return true;
+        pathVisited[node] = 0; 
         return false;
+    
+    }
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+        
+        vector<vector<int>> adj(numCourses);
+        for(auto& val : prerequisites) {
+            adj[val[1]].push_back(val[0]);
+        }
+        //now you have a valid Directed Graph...
+        //check cycle...
+        vector<int> visited(numCourses, 0);
+        vector<int> pathVisited(numCourses, 0);
+        for(int i = 0; i < visited.size(); i++) {
+            if(visited[i] == 0) {
+                //call dfs..
+                if(dfs(i, visited, pathVisited, adj) == true) return false;
+            }
+        }
+        return true;
+    }
 };
 ```
