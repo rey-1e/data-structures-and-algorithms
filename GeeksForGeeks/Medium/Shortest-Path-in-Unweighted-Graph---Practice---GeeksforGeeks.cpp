@@ -7,46 +7,36 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-09-08T07:17:21.867Z
+- Solved At: 2026-12-31T17:22:27.191Z
 
 ## Code
 ```cpp
 class Solution {
   public:
-    int shortestPath(int V, vector<vector<int>> &edges, int src, int dest) {
+    int shortestPath(vector<vector<int>> &adj, int src, int dest) {
         // code here
+        vector<int> dist(adj.size(), INT_MAX);
         
-        //create an adjacency list; 
-        vector<vector<int>> adj(V);
-        for(auto& edge : edges) {
-            adj[edge[0]].push_back(edge[1]);
-            adj[edge[1]].push_back(edge[0]);
-        }
-        
-        vector<int> dist(V, INT_MAX);
+        queue<pair<int, int>> q; 
+        q.push({src, 0});
         
         dist[src] = 0; 
         
-        queue<pair<int, int>> q; 
-        q.push({0, src}); //{distance, source};
-        
         while(!q.empty()) {
-            auto curr = q.front();
-            int distance = curr.first;
-            int node = curr.second;
             
+            int currNode = q.front().first;
+            int currDistance = q.front().second;
             q.pop();
             
-            for(auto& val : adj[node]) {
-                if(distance + 1 < dist[val]) {
-                    dist[val] = distance + 1; 
-                    q.push({dist[val], val});
+            for(auto& val : adj[currNode]) {
+                if(currDistance + 1 < dist[val]) {
+                    dist[val] = currDistance + 1; 
+                    q.push({val, dist[val]});
                 }
             }
+            
         }
-        
         if(dist[dest] == INT_MAX) return -1; 
-        
         return dist[dest];
     }
 };
