@@ -7,51 +7,52 @@
 - Status: Accepted
 - Runtime: N/A
 - Memory: N/A
-- Solved At: 2026-09-08T07:24:39.909Z
+- Solved At: 2026-12-31T12:38:10.549Z
 
 ## Code
 ```cpp
-vector<int> shortestPath(int V, vector<vector<int>>& edges) {
-        // code here
-        vector<vector<pair<int, int>>> adj(V);
-        
-        //adjacency vector; 
-        for(auto& edge : edges) {
-            adj[edge[0]].push_back({edge[1], edge[2]});
+for(auto& val : edges) {
+            //u to v with weight wt..
+            adj[val[0]].push_back({val[1], val[2]});
         }
         
-        vector<int> dist(V, INT_MAX);
-        dist[0] = 0; 
-        
-        queue<pair<int, int>> q; 
-        q.push({0, 0});
-        
-        while(!q.empty()) {
-            auto curr = q.front();
-            int distance = curr.first;
-            int node = curr.second;
-            
-            q.pop();
-            
-            for(auto& val : adj[node]) {
-                int adjNode = val.first;    
-                int adjWeight = val.second;
-                
-                if(adjWeight + distance < dist[adjNode]) {
-                    dist[adjNode] = adjWeight + distance; 
-                    q.push({dist[adjNode], adjNode});
-                }
-                
+        for(int i = 0; i < visited.size(); i++) {
+            if(visited[i] == 0) {
+                //call dfs..
+                dfs(i, visited, adj, st);
             }
         }
         
-        for(auto& val : dist) {
-            if(val == INT_MAX) {
-                val = -1; 
+        int src = 0; 
+        vector<int> dist(V, INT_MAX);
+        dist[src] = 0; 
+        
+        while(st.empty() == false) {
+            int curr = st.top();
+            st.pop();
+            
+            if(dist[curr] == INT_MAX) continue;
+            
+            for(auto& v: adj[curr]) {
+                int val = v.first;
+                int wt = v.second;
+                
+                if(dist[curr] + wt < dist[val]) {
+                    dist[val] = dist[curr] + wt; 
+                }
+            }
+            
+        }
+        
+        for(int i = 0; i < dist.size(); i++) {
+            if(dist[i] == INT_MAX) {
+                dist[i] = -1; 
             }
         }
         
         return dist;
+        
     }
+    
 };
 ```
